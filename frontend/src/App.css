@@ -1,0 +1,127 @@
+/* Clean LEFT side layout + Big fonts */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #a2cbd0, #c6cbe1);
+  min-height: 100vh;
+  color: #e2e8f0;
+  font-size: 20px; /* BIG FONT */
+}
+
+/* outer container */
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: flex-start;   /* ✔ Move everything to LEFT */
+  align-items: center;
+  padding-left: 60px;            /* ✔ Space from left */
+  padding-right: 40px;
+}
+
+/* card */
+.glass-card {
+  width: 50%;
+  min-width: 480px;
+
+  /* clean transparent background */
+  background: rgba(145, 71, 71, 0.04);
+
+  /* soft glass blur */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  padding: 40px;
+  border-radius: 24px;
+
+  /* ⛔ absolutely no border */
+  border: none !important;          
+  outline: none !important;
+  box-shadow: none;
+
+  /* optional soft drop-shadow for depth */
+  box-shadow: 0 20px 60px rgba(110, 86, 86, 0.4);
+}
+
+/* header */
+.card-header h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.card-header p {
+  margin: 0 0 24px;
+  font-size: 18px;
+  color: #a5b4fc;
+}
+
+/* form layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;   /* One column = left aligned */
+  gap: 22px;
+}
+
+/* form fields */
+.form-group label {
+  font-size: 18px;
+  color: #cbd5e1;
+}
+
+input,
+textarea {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #d7dbe0;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 18px;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(85, 156, 87, 0.5);
+}
+
+textarea {
+  resize: none;
+}
+
+/* button */
+.actions {
+  display: flex;
+  justify-content: flex-start; /* ✔ Button also left side */
+  margin-top: 10px;
+}
+
+button {
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+  color: white;
+  cursor: pointer;
+  border: none;
+  transition: 0.15s ease;
+}
+
+button:hover {
+  opacity: 0.7;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 500px) {
+  .glass-card {
+    width: 100%;
+  }
+}
